@@ -1,0 +1,8 @@
+# Code for "Algorithmic Primitives and Compositional Geometry of Reasoning in Language Models"
+
+Before running any code, please unzip _data.zip.
+
+- `src/clustering.py` contains the code for the Meta-clustering model. This model extracts k-means clusters and then hierarchically clusters them further using spectral clustering. Run `scripts/kmeans_clustering.py` to extract these clusters from the responses.
+- `scripts/visualize_clusters.py` generates an HTML document that visualizes the clusters.
+- `scripts/extract_averages.py` extracts the average activations in each attention head for selected clusters. Example usage: `python scripts/extract_averages.py --kmeans_model_dir outputs/kmeans/tsp_5_phi4_reasoning --cluster_ids "range(50)" --layer 17 --task tsp --model-variant phi-4-reasoning --output_dir outputs/extract_averages/tsp/tsp_5_phi_4_reasoning`
+- `scripts/generate_intervened_output.py` contains code to generate the intervened output, using the averages extracted in the previous step. This relies on methodology from `https://github.com/ericwtodd/function_vectors`, which is contained in src/utils. Example usage: `python scripts/generate_intervened_output.py --task tsp --model_variant phi-4-reasoning --mode prompt --output_file outputs/intervened_output/tsp/prompt/intervened_output.csv --function_vector_path outputs/extract_averages/tsp/tsp_5_phi4_reasoning/cluster37.pt --edit_layer 17 --magnitude 1.25`
