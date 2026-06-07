@@ -8,8 +8,6 @@ This script extracts attention head activations across all layers from reasoning
 3. Computing attention head activations for all layers
 4. Maintaining running averages for each cluster and overall
 5. Saving the final averaged tensors
-
-Author: Generated for function vector analysis
 """
 
 import json

@@ -1142,7 +1142,7 @@ def main():
     parser.add_argument("--num_generations", type=int, default=1,
                        help="Number of stochastic generations per prompt (generation_id will start at 0)")
     parser.add_argument("--num_graphs", type=int, default=1,
-                       help="Number ofunivers candidate paths to prefill in consider_graph* modes (default 1)")
+                       help="Number of candidate paths to prefill in consider_graph* modes (default 1)")
     parser.add_argument("--num_nodes_last_graph", type=int, default=1,
                        help="Number of nodes to include in incomplete last graph for consider_graph_incomplete mode (default 1, e.g., '0->').")
     parser.add_argument("--test_input_only", action="store_true",

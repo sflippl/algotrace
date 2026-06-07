@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+*.pt
+
+outputs/extract_averages/*
+outputs/intervened_output/*

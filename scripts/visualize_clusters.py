@@ -24,8 +24,8 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from clustering import KMeansTemporalMetaClustering  # noqa: E402
-from clustering_visualization import print_metacluster_tabs  # noqa: E402
+from src.clustering import KMeansTemporalMetaClustering  # noqa: E402
+from src.clustering_visualization import print_metacluster_tabs  # noqa: E402
 from src.data_loading import FILES, MODEL_OUTPUT_COLUMN, PHI_SYSTEM_MESSAGE, load_jsonl, load_graphnav_csv, load_qwen_csv  # noqa: E402
 
 logger = logging.getLogger(__name__)

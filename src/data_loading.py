@@ -4,11 +4,6 @@ To add a novel dataset, add a new entry to FILES with the appropriate paths. Add
 By default, the script expects a jsonl file with 'prompt', 'raw_output', 'data_point_id', and 'data_repeat_id' columns (the latter two used for selection/filtering).
 For CSV datasets like GraphNav and Qwen baselines, the loading functions ensure schema normalization to extract necessary fields. If your added file also does not conform to this format,
 you should add a corresponding extraction function.
-
-Typical usage::
-
-    from src.data_loading import FILES, MODEL_OUTPUT_COLUMN, PHI_SYSTEM_MESSAGE
-    from src.data_loading import load_jsonl, load_graphnav_csv, load_qwen_csv, load_responses
 """
 from __future__ import annotations
 

@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "config": {
+    "n_clusters": 50,
+    "random_state": 0,
+    "eigengap_start": 4,
+    "eigengap_end_fraction": 4,
+    "min_metaclusters": 2,
+    "max_metaclusters": null,
+    "kmeans_kwargs": null,
+    "spectral_kwargs": null
+  }
+}

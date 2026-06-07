@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""CLI script for fitting the KMeans temporal meta-clustering model.
-
-To add a novel dataset, add a new entry to FILES with the appropriate paths. Additionally specify the output column in MODEL_OUTPUT_COLUMN if it differs from the default 'raw_output'.
-By default, the script expects a jsonl file with 'prompt', 'raw_output', 'data_point_id', and 'data_repeat_id' columns (the latter two used for selection/filtering).
-For CSV datasets like GraphNav and Qwen baselines, the loading functions ensure schema normalization to extract necessary fields. If your added file also does not conform to this format,
-you should add a corresponding extraction function.
+"""Script for fitting the KMeans temporal meta-clustering model.=
 
 Example:
     python scripts/kmeans_clustering.py \
@@ -12,7 +7,7 @@ Example:
         --tasks tsp \
         --model-variants phi-4 phi-4-reasoning \
         --output-dir trained_model \
-        --adjacency-plot adjacency_sorted.png
+        --adjacency-plot adjacency.png
 """
 from __future__ import annotations
 
@@ -39,7 +34,7 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from clustering import MetaClusteringConfig, KMeansTemporalMetaClustering  # noqa: E402
+from src.clustering import MetaClusteringConfig, KMeansTemporalMetaClustering  # noqa: E402
 from src.data_loading import FILES, MODEL_OUTPUT_COLUMN, PHI_SYSTEM_MESSAGE, load_jsonl, load_graphnav_csv, load_qwen_csv  # noqa: E402
 
 
